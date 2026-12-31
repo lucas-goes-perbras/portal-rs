@@ -31,6 +31,7 @@ falam direto com o Supabase pela API REST (PostgREST), usando a chave pública
 | `ead.js` | Cursos EAD: cadastro pelo RH, módulos (PDF/vídeo/texto), prova, certificado e ligação com a Trilha. |
 | `qse.js` | "Meu perfil" do gestor e "Quem é quem" do RH (formação, idiomas, geração, aniversariantes, criação de login). |
 | `perbras.js` | Treinamentos do perbras.info na Trilha: sincronização, ligação curso → etapa e marcação automática (seção 6b). |
+| `mural.js` | Mural dos gestores: os marcos da "Minha história" viram posts com "gostei" e comentários. O RH só vê e modera. |
 | `candidatura.html` | Questionário público de candidatura (sem login). Grava na tabela `recrutamento`. |
 | `pdi_self.html` | Formulário público de autoavaliação do PDI (Self). |
 | `monitoria_form.html` | Formulário da monitoria. |
@@ -40,7 +41,7 @@ falam direto com o Supabase pela API REST (PostgREST), usando a chave pública
 | `supabase/functions/` | **Fora do git.** Edge Functions de e-mail, ainda não publicadas (seção 6). |
 | `vercel.json` | Proxy da Avaliação 360º em `/av360`. |
 
-`ead.js` e `qse.js` são carregados depois do script principal e usam as funções
+`ead.js`, `qse.js`, `perbras.js` e `mural.js` são carregados depois do script principal e usam as funções
 globais dele (`r$`, `authFetch`, `dbGet`, `dbInsert`, `dbUpdate`, `toast`,
 `escHtml`, `profile` etc.).
 
@@ -84,6 +85,7 @@ nada (`if not exists`, `create or replace`).
 8. `recrutamento_schema.sql`, `monitoria_ano.sql`, `recrutamento_disc.sql`
 9. `ead_schema.sql`, `quem_sou_eu_schema.sql`, `trilha_reorganizar_externo_ead.sql`
 10. `recrutamento_historico.sql`, `perbras_info_schema.sql`
+11. `mural_schema.sql`
 
 `pdi_notificacoes.sql` **não** faz parte da lista: depende da Edge Function de e-mail (seção 6).
 
@@ -96,7 +98,7 @@ nada (`if not exists`, `create or replace`).
 | Monitoria | `monitorias`, `monitoria_consolidado`, `monitoria_avaliacao_monitor` |
 | Trilha e auxílios | `trilha_etapas`, `trilha_progresso`, `auxilios` |
 | Cursos EAD | `ead_cursos`, `ead_modulos`, `ead_questoes`, `ead_gabarito` (só o banco lê), `ead_modulos_vistos`, `ead_tentativas`, `ead_conclusoes` |
-| Perfil | `quem_sou_eu`, `trajetoria_marcos` |
+| Perfil e mural | `quem_sou_eu`, `trajetoria_marcos` (coluna `compartilhado` = aparece no mural), `mural_curtidas`, `mural_comentarios` |
 | Recrutamento | `recrutamento` (com `historico` em JSON: cada mudança de etapa e o motivo do "Não seguiu"), `candidatos` (admitidos) |
 | 360 | tabelas `av…` (veja `av360_schema.sql`) |
 
@@ -148,6 +150,7 @@ painel (Settings > API > Roll), e a antiga para de funcionar.
   - regra combinada: o e-mail de acompanhamento sai com 15 dias exatos do início da ação.
 - **`monitoria_ano.sql` não foi rodado no banco** (descoberto em dez/2026): a tabela `monitorias` está sem a coluna `ano`. Rode o arquivo uma vez no SQL Editor; ele também preenche o ano das monitorias que já existem.
 - **Gestor de demonstração:** `demo_gestor.sql` cria um gestor fictício (login `gestor.demo@example.com`) com PDI, monitoria, trilha e perfil, pra gravar vídeos de orientação. Ele aparece nas telas do RH enquanto existir: apague com o bloco LIMPEZA do próprio arquivo.
+- **Mural dos gestores (moderação):** todo marco novo entra no mural, e todos os gestores veem. Só gestores curtem e comentam. O RH entra em "Mural" pra apagar comentário impróprio ou usar "Tirar do mural" (o marco continua na trajetória do gestor). Alguém do RH precisa olhar o mural de vez em quando. Os marcos criados antes do mural continuam privados; o fim do `mural_schema.sql` tem a linha opcional pra publicá-los (avise os gestores antes).
 - **Cargas feitas por script**: os PDIs do ano, as monitorias, os auxílios da
   folha e a planilha consolidada de gestores foram importados com SQL gerado a
   partir das planilhas, não por tela do portal. Pra repetir, gere um SQL novo no

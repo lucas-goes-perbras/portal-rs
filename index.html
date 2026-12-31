@@ -680,6 +680,7 @@
   body.role-gestor .admin-only { display: none !important; }
   body:not(.role-gestor) .gestor-only { display: none !important; }
   body.role-participante .admin-only { display: none !important; }
+  body.role-participante .mural-nav { display: none !important; }
 
   /* ============================================================
      Identidade visual Perbras (Transição de Marca: PERBRAS_CORES.pdf,
@@ -1300,6 +1301,58 @@
     .section-label { grid-column: span 2; }
     .pdi-grid { grid-template-columns: 1fr; }
   }
+
+  /* ---------- MURAL DOS GESTORES (mural.js) ---------- */
+  .mural-wrap { max-width: 640px; margin: 0 auto; }
+  .mural-intro { font-size: 13px; color: var(--text2); line-height: 1.6; margin: 0 0 1rem; }
+  .mural-post { padding: 1rem 1.1rem .6rem; }
+  .mural-head { display: flex; align-items: center; gap: 10px; margin-bottom: .75rem; }
+  .mural-head .avatar { width: 40px; height: 40px; font-size: 13px; }
+  .mural-head .avatar img, .mural-coment .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .mural-quem { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+  .mural-quem b { font-size: 13.5px; }
+  .mural-quem span { font-size: 11.5px; color: var(--text3); }
+  .mural-tag { display: inline-block; font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 999px; background: var(--blue-bg); color: var(--blue-text); vertical-align: 1px; }
+  .mural-ocultar { font-size: 12px; padding: 5px 10px; }
+  .mural-titulo { font-size: 15px; font-weight: 600; margin-bottom: .35rem; }
+  .mural-desc { font-size: 13.5px; color: var(--text); line-height: 1.6; white-space: pre-wrap; margin-bottom: .75rem; }
+  .mural-fotos { display: grid; gap: 2px; border-radius: var(--radius); overflow: hidden; margin: 0 -2px .6rem; }
+  .mural-fotos.n1 { grid-template-columns: 1fr; }
+  .mural-fotos.n2 { grid-template-columns: 1fr 1fr; }
+  .mural-fotos.n3 { grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; }
+  .mural-fotos.n3 .mural-foto:first-child { grid-row: span 2; }
+  .mural-fotos.n4 { grid-template-columns: 1fr 1fr; }
+  .mural-foto { position: relative; border: 0; padding: 0; background: var(--bg3); cursor: zoom-in; aspect-ratio: 4/3; overflow: hidden; }
+  .mural-fotos.n1 .mural-foto { aspect-ratio: auto; max-height: 460px; }
+  .mural-fotos.n3 .mural-foto { aspect-ratio: auto; min-height: 120px; }
+  .mural-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .mural-fotos.n1 .mural-foto img { max-height: 460px; object-fit: contain; background: var(--bg3); }
+  .mural-foto .mais { position: absolute; inset: 0; background: rgba(9,28,40,.55); color: #fff; font-size: 22px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .mural-resumo { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--text2); padding: .2rem 0 .5rem; }
+  .mural-resumo .ti-heart-filled { color: #e0245e; }
+  .mural-link { background: none; border: 0; padding: 0; color: var(--text2); font-size: 12px; cursor: pointer; margin-left: auto; }
+  .mural-link:hover { text-decoration: underline; }
+  .mural-acoes { display: flex; gap: 4px; border-top: 0.5px solid var(--border); padding-top: .35rem; }
+  .mural-acao { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: none; border: 0; border-radius: var(--radius); padding: 7px; font-size: 13px; color: var(--text2); cursor: pointer; }
+  .mural-acao:hover { background: var(--bg2); }
+  .mural-acao.on { color: #e0245e; font-weight: 600; }
+  .mural-acao.on .ti { animation: muralPop .35s ease; }
+  @keyframes muralPop { 50% { transform: scale(1.35); } }
+  .mural-coments { border-top: 0.5px solid var(--border); padding-top: .6rem; margin-top: .35rem; }
+  .mural-coment, .mural-coment-novo { display: flex; gap: 8px; margin-bottom: .55rem; align-items: flex-start; }
+  .avatar.pq { width: 30px; height: 30px; font-size: 10.5px; }
+  .mural-coment-corpo { min-width: 0; }
+  .mural-coment-bolha { background: var(--bg2); border-radius: 12px; padding: 6px 11px; font-size: 13px; line-height: 1.5; }
+  .mural-coment-bolha b { display: block; font-size: 12px; }
+  .mural-coment-bolha span { white-space: pre-wrap; word-break: break-word; }
+  .mural-coment-meta { font-size: 11px; color: var(--text3); padding: 2px 11px 0; }
+  .mural-coment-meta .mural-link { font-size: 11px; color: var(--text3); }
+  .mural-coment-vazio { font-size: 12px; color: var(--text3); padding: 0 0 .5rem; }
+  .mural-coment-novo textarea { flex: 1; resize: none; min-height: 34px; max-height: 140px; border-radius: 17px; padding: 7px 12px; font-size: 13px; line-height: 1.45; font-family: inherit; }
+  .mural-coment-novo .btn { height: 34px; width: 34px; padding: 0; justify-content: center; border-radius: 50%; }
+  .marco-mural { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; color: var(--text2); margin: .25rem 0 .5rem; cursor: pointer; line-height: 1.45; }
+  .marco-mural input { margin-top: 2px; }
+  .marco-mural b { color: var(--text); font-weight: 600; }
 </style>
 </head>
 <body>
@@ -1348,6 +1401,7 @@
   <button class="nav-item gestor-only" id="navItemMeuPdi" onclick="goPage('meupdi',this)"><i class="ti ti-target-arrow"></i><span>Meu PDI</span></button>
   <button class="nav-item gestor-only" onclick="goPage('minhamonitoria',this)"><i class="ti ti-clipboard-check"></i><span>Minha Monitoria</span></button>
   <button class="nav-item gestor-only" id="navItemEad" onclick="eadCursoAberto=null;eadPreview=false;goPage('ead',this);renderEadGestor()"><i class="ti ti-route"></i><span>Trilha &amp; Cursos</span></button>
+  <button class="nav-item mural-nav" id="navItemMural" onclick="goPage('mural',this);muralAbrir()"><i class="ti ti-heart-handshake"></i><span>Mural</span></button>
   <button class="nav-item admin-only" onclick="goPage('trilhaadm',this)"><i class="ti ti-route"></i><span>Trilha &amp; Auxílios</span></button>
   <button class="nav-item admin-only" onclick="goPage('quemequem',this);qseAbrirAdm()"><i class="ti ti-id-badge-2"></i><span>Quem é quem</span></button>
   <button class="nav-item" id="navItemAv360" onclick="goPage('av360',this)"><i class="ti ti-users-group"></i><span>Avaliação 360º</span></button>
@@ -1767,6 +1821,15 @@
     <div class="ead-so-lista"><div id="trajTrilha" class="mp-anim" style="animation-delay:.04s"></div></div>
     <div class="ead-so-lista card-title ead-lista-tit" id="eadListaTit"><i class="ti ti-device-laptop"></i> Cursos EAD no Mais Gestor</div>
     <div id="eadGestor"><div class="loading">Carregando...</div></div>
+  </div>
+
+  <!-- MURAL (gestores postam/curtem/comentam; RH só vê e modera) — mural.js -->
+  <div class="page" id="page-mural">
+    <div class="page-title">Mural dos gestores</div>
+    <div class="mural-wrap">
+      <p class="mural-intro" id="muralIntro"></p>
+      <div id="muralLista"><div class="loading">Carregando...</div></div>
+    </div>
   </div>
 
   <!-- TRILHA & AUXÍLIOS (admin) -->
@@ -2434,6 +2497,7 @@
       <input type="file" id="marcoFotoInput" accept="image/*" multiple onchange="onMarcoFotoSelecionada(this)">
       <div class="marco-fotos" id="marcoFotos"></div>
     </div>
+    <label class="marco-mural"><input type="checkbox" id="marcoCompartilhado" checked> <span><b>Mostrar no Mural dos gestores</b> — os colegas veem, curtem e comentam</span></label>
     <div class="modal-footer">
       <button class="btn" onclick="fecharModal('mMarco')">Cancelar</button>
       <button class="btn btn-danger" id="marcoExcluirBtn" style="display:none" onclick="excluirMarcoAtual()"><i class="ti ti-trash"></i> Excluir</button>
@@ -2697,6 +2761,7 @@ async function init() {
     console.warn('"pessoas" não encontrada ainda, ou sem permissão.', e.message);
   }
   if (profile && profile.role === 'gestor') await carregarTrajetoria();
+  if (typeof muralIniciar === 'function') muralIniciar();   // Mural dos gestores (mural.js) — selo de novidades
   if (typeof qseAniversarioGestor === 'function') qseAniversarioGestor();   // parabéns no dia do aniversário (qse.js)
 
   // Trilha de conhecimento + auxílios (Minha Trajetória / Trilha & Auxílios)
@@ -6973,6 +7038,7 @@ function abrirNovoMarco() {
   r$('marcoData').value = new Date().toISOString().slice(0,10);
   r$('marcoTitulo').value = ''; r$('marcoDescricao').value = '';
   r$('marcoFotoInput').value = ''; renderMarcoFotos();
+  r$('marcoCompartilhado').checked = true;
   r$('marcoExcluirBtn').style.display = 'none';
   r$('mMarco').classList.add('open');
 }
@@ -6985,6 +7051,7 @@ function abrirEditarMarco(id) {
   r$('marcoTitulo').value = m.titulo || '';
   r$('marcoDescricao').value = m.descricao || '';
   r$('marcoFotoInput').value = ''; renderMarcoFotos();
+  r$('marcoCompartilhado').checked = m.compartilhado === true;
   r$('marcoExcluirBtn').style.display = '';
   r$('mMarco').classList.add('open');
 }
@@ -7049,9 +7116,17 @@ async function salvarMarco() {
       descricao: r$('marcoDescricao').value.trim() || null,
       foto_url: fotos[0] || null,
       fotos,
+      compartilhado: r$('marcoCompartilhado').checked,
     };
     const gravar = d => marcoEditId ? dbUpdate('trajetoria_marcos', marcoEditId, d) : dbInsert('trajetoria_marcos', d);
-    try { await gravar(data); }
+    try {
+      try { await gravar(data); }
+      catch (e) {
+        // Banco ainda sem o mural (mural_schema.sql não rodado): salva sem a caixa.
+        if (!/compartilhado/.test(e.message)) throw e;
+        delete data.compartilhado; await gravar(data);
+      }
+    }
     catch (e) {
       // Banco ainda sem a coluna "fotos" (trajetoria_fotos.sql não rodado): salva só a capa.
       if (!/fotos/.test(e.message)) throw e;
@@ -7059,7 +7134,8 @@ async function salvarMarco() {
       if (fotos.length > 1) toast('Salvei só a primeira foto — falta rodar o trajetoria_fotos.sql no Supabase.', true);
     }
     fecharModal('mMarco');
-    toast(marcoEditId ? 'Marco atualizado!' : 'Marco adicionado! 🎉');
+    toast(marcoEditId ? 'Marco atualizado!' : (data.compartilhado ? 'Marco adicionado e publicado no Mural! 🎉' : 'Marco adicionado! 🎉'));
+    if (typeof muralInvalidar === 'function') muralInvalidar();
     const antes = new Set(meusMarcos.map(m => m.id));
     meusMarcos = await dbGet('trajetoria_marcos');
     // abre o livro na página do marco recém-criado (ou na do que foi editado)
@@ -7079,6 +7155,7 @@ async function excluirMarcoAtual() {
     await dbDelete('trajetoria_marcos', marcoEditId);
     fecharModal('mMarco');
     toast('Marco excluído.');
+    if (typeof muralInvalidar === 'function') muralInvalidar();
     meusMarcos = await dbGet('trajetoria_marcos');
     renderTrajetoria();
   } catch(e) { toast('Erro: '+e.message, true); }
@@ -8143,5 +8220,6 @@ tratarLinkDeEmail().then(pedeSenha => { if (!pedeSenha) bootstrap(); });
 <script src="ead.js"></script>
 <script src="qse.js"></script>
 <script src="perbras.js?v=2"></script>
+<script src="mural.js?v=1"></script>
 </body>
 </html>
