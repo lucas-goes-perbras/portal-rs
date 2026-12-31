@@ -146,6 +146,8 @@ painel (Settings > API > Roll), e a antiga para de funcionar.
   - as Edge Functions em `supabase/functions/` (`pedido-prazo-email`, `send-pdi-email`) nunca foram publicadas;
   - o TI da Perbras ficou de fazer o envio direto (sem Resend), com o remetente **diretoria@perbras.com.br**. Quando houver SMTP ou endpoint, troque só o bloco de envio das funções, publique, e rode `pdi_notificacoes.sql`;
   - regra combinada: o e-mail de acompanhamento sai com 15 dias exatos do início da ação.
+- **`monitoria_ano.sql` não foi rodado no banco** (descoberto em dez/2026): a tabela `monitorias` está sem a coluna `ano`. Rode o arquivo uma vez no SQL Editor; ele também preenche o ano das monitorias que já existem.
+- **Gestor de demonstração:** `demo_gestor.sql` cria um gestor fictício (login `gestor.demo@example.com`) com PDI, monitoria, trilha e perfil, pra gravar vídeos de orientação. Ele aparece nas telas do RH enquanto existir: apague com o bloco LIMPEZA do próprio arquivo.
 - **Cargas feitas por script**: os PDIs do ano, as monitorias, os auxílios da
   folha e a planilha consolidada de gestores foram importados com SQL gerado a
   partir das planilhas, não por tela do portal. Pra repetir, gere um SQL novo no
